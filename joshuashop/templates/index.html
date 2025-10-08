@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Hello world{% endblock %}
+
+
+{% block content %}
+	Pholapi Sensei
+	Joshy Squashy
+    Faruqi Wuqi
+    Hannah Wannah
+	<ul>
+            {% for p in products  %}
+                <li>{{ p.name }} - €{{p.price}} - {{p.description}}</li>
+                
+                 <a href="/products/{{p.id}}/">View</a>
+                 {% if user.is_authenticated %}
+                        <a class="nav-link" href="#">Welcome, {{user.username}}</a>
+                        <a href = "/logout/" class="btn btn-primary">Logout</a>
+	            {%else%}
+	            <a href = "/login/" class="btn btn-primary">Login</a>
+	            <a href = "/register/" class="btn btn-primary">Register</a>
+            {%endif%}
+                     <img src="{{p.product_image.url}}" />
+                </a>
+            {% endfor %}
+        </ul>
+{% endblock %}
